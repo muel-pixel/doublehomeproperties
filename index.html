@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Double Homes Properties | Luxury International Real Estate — France, UK, USA &amp; Australia</title>
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans / Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF9F6',
+            alabaster: '#F3F0EA',
+            charcoal: '#14181F',
+            slateink: '#4A515C',
+            champagne: '#B89B5E',
+            champagneDark: '#9A7F45',
+            hairline: '#E6E1D6'
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '"Inter"', 'system-ui', 'sans-serif']
+          },
+          boxShadow: {
+            satin: '0 10px 30px -12px rgba(20, 24, 31, 0.08)',
+            satinHover: '0 18px 40px -14px rgba(20, 24, 31, 0.14)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF9F6;
+      color: #14181F;
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-serif-editorial {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF9F6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D5CEC0;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #B89B5E;
+    }
+    /* Smooth image zoom on hover */
+    .card-img-zoom {
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .group:hover .card-img-zoom {
+      transform: scale(1.04);
+    }
+  </style>
+</head>
+<body class="bg-ivory text-charcoal selection:bg-champagne/20 selection:text-charcoal overflow-x-hidden">
+
+  <!-- ==================== STICKY NAVIGATION BAR ==================== -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-ivory/95 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+
+        <!-- Brand Wordmark & Architectural Geometric Emblem -->
+        <a href="#home" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-10 h-10 rounded-lg border border-champagne/60 bg-charcoal flex items-center justify-center shadow-sm group-hover:border-champagne transition-colors">
+            <svg class="w-5 h-5 text-champagne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
+              <path d="M3 20V10L10 4L17 10V20" />
+              <path d="M9 20V13L15 8L21 13V20" />
+              <line x1="2" y1="20" x2="22" y2="20" />
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-serif-editorial text-base sm:text-lg tracking-[0.14em] font-semibold text-charcoal leading-none">
+              DOUBLE HOMES
+            </span>
+            <span class="text-[10px] tracking-[0.28em] uppercase text-champagne font-medium mt-1">
+              Properties
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-7 text-xs uppercase tracking-[0.14em] font-medium text-slateink">
+          <a href="#home" class="hover:text-charcoal transition-colors py-2">Home</a>
+          <a href="#properties" class="hover:text-charcoal transition-colors py-2">Portfolio</a>
+          <a href="#about" class="hover:text-charcoal transition-colors py-2">About</a>
+          <a href="#leadership" class="hover:text-charcoal transition-colors py-2">Leadership</a>
+          <a href="#contact" class="hover:text-charcoal transition-colors py-2">Private Inquiry</a>
+        </nav>
+
+        <!-- Right Controls: Saved Count & CTA -->
+        <div class="hidden md:flex items-center gap-3">
+          <!-- Saved Favorites Indicator -->
+          <button id="savedFilterBtn" type="button" title="Toggle Saved Properties" class="relative p-2.5 rounded-lg border border-hairline bg-white text-slateink hover:text-charcoal hover:border-champagne transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+            </svg>
+            <span id="savedCountBadge" class="hidden absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-champagne text-white text-[10px] font-semibold flex items-center justify-center">0</span>
+          </button>
+
+          <!-- Private Consultation CTA -->
+          <a href="#contact" class="px-4 py-2.5 rounded-lg bg-charcoal text-white text-xs uppercase tracking-[0.12em] font-medium hover:bg-champagne transition-colors">
+            Private Inquiry
+          </a>
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobileMenuBtn" type="button" aria-label="Open menu" class="lg:hidden p-2.5 rounded-lg border border-hairline bg-white text-charcoal">
+          <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+          </svg>
+          <svg id="menuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-ivory border-t border-hairline px-4 pt-4 pb-6 space-y-4">
+      <div class="flex flex-col space-y-2 text-xs uppercase tracking-[0.14em] font-medium text-slateink">
+        <a href="#home" class="mobile-nav-link py-2.5 px-3 rounded-lg hover:bg-white hover:text-charcoal">Home</a>
+        <a href="#properties" class="mobile-nav-link py-2.5 px-3 rounded-lg hover:bg-white hover:text-charcoal">Portfolio</a>
+        <a href="#about" class="mobile-nav-link py-2.5 px-3 rounded-lg hover:bg-white hover:text-charcoal">About</a>
+        <a href="#leadership" class="mobile-nav-link py-2.5 px-3 rounded-lg hover:bg-white hover:text-charcoal">Leadership</a>
+        <a href="#contact" class="mobile-nav-link py-2.5 px-3 rounded-lg hover:bg-white hover:text-charcoal">Private Inquiry</a>
+      </div>
+      <div class="pt-3 border-t border-hairline flex items-center justify-end">
+        <a href="#contact" class="mobile-nav-link w-full text-center px-4 py-2.5 rounded-lg bg-charcoal text-white text-xs uppercase tracking-[0.12em] font-medium">
+          Private Inquiry
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION (#home) ==================== -->
+  <section id="home" class="relative pt-20 min-h-[88vh] flex items-center overflow-hidden bg-charcoal">
+    <!-- Background Architectural Image -->
+    <div class="absolute inset-0">
+      <img
+        src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=85"
+        alt="Double Homes Properties Luxury Residence"
+        class="w-full h-full object-cover object-center opacity-45"
+        onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/14181F/B89B5E?text=Double+Homes+Properties';"
+      />
+      <div class="absolute inset-0 bg-gradient-to-b from-charcoal/70 via-charcoal/55 to-charcoal/90"></div>
+    </div>
+
+    <!-- Hero Content -->
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 w-full">
+      <div class="max-w-3xl">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm text-champagne text-[11px] uppercase tracking-[0.22em] font-semibold">
+          France · United Kingdom · United States · Australia
+        </span>
+        <h1 class="font-serif-editorial text-4xl sm:text-5xl lg:text-6xl text-white font-medium leading-[1.12] mt-5">
+          Extraordinary Residences.<br />
+          <span class="italic text-champagne">Enduring Legacies.</span>
+        </h1>
+        <p class="text-base sm:text-lg text-white/80 font-light leading-relaxed mt-5 max-w-2xl">
+          Curated constructed estates, architectural villas, and private urban penthouses across Europe, North America, and Asia-Pacific.
+        </p>
+      </div>
+
+      <!-- Interactive Portfolio Search & Filter Bar -->
+      <div class="mt-10 bg-white/95 backdrop-blur-md rounded-2xl border border-hairline p-4 sm:p-5 shadow-2xl">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3.5 items-end">
+          <!-- Country -->
+          <div class="lg:col-span-3">
+            <label for="filterCountry" class="block text-[10px] uppercase tracking-[0.16em] text-slateink font-semibold mb-1.5">Country</label>
+            <select id="filterCountry" class="w-full rounded-xl border border-hairline bg-ivory px-3.5 py-2.5 text-sm text-charcoal focus:outline-none focus:border-champagne">
+              <option value="All">All Countries</option>
+              <option value="France">France</option>
+              <option value="United Kingdom">United Kingdom</option>
+              <option value="United States">United States</option>
+              <option value="Australia">Australia</option>
+            </select>
+          </div>
+
+          <!-- Property Type -->
+          <div class="lg:col-span-3">
+            <label for="filterType" class="block text-[10px] uppercase tracking-[0.16em] text-slateink font-semibold mb-1.5">Residence Type</label>
+            <select id="filterType" class="w-full rounded-xl border border-hairline bg-ivory px-3.5 py-2.5 text-sm text-charcoal focus:outline-none focus:border-champagne">
+              <option value="All">All Types</option>
+              <option value="Countryside Estate">Countryside Estate</option>
+              <option value="Urban Penthouse">Urban Penthouse</option>
+              <option value="Coastal Villa">Coastal Villa</option>
+              <option value="Modern Residence">Modern Residence</option>
+            </select>
+          </div>
+
+          <!-- Bedrooms -->
+          <div class="lg:col-span-2">
+            <label for="filterBeds" class="block text-[10px] uppercase tracking-[0.16em] text-slateink font-semibold mb-1.5">Bedrooms</label>
+            <select id="filterBeds" class="w-full rounded-xl border border-hairline bg-ivory px-3.5 py-2.5 text-sm text-charcoal focus:outline-none focus:border-champagne">
+              <option value="0">Any Beds</option>
+              <option value="4">4+ Beds</option>
+              <option value="5">5+ Beds</option>
+              <option value="6">6+ Beds</option>
+            </select>
+          </div>
+
+          <!-- Keyword -->
+          <div class="lg:col-span-2">
+            <label for="filterKeyword" class="block text-[10px] uppercase tracking-[0.16em] text-slateink font-semibold mb-1.5">Keyword</label>
+            <input id="filterKeyword" type="text" placeholder="Paris, London, Sydney..." class="w-full rounded-xl border border-hairline bg-ivory px-3.5 py-2.5 text-sm text-charcoal placeholder:text-slateink/60 focus:outline-none focus:border-champagne" />
+          </div>
+
+          <!-- Search CTA -->
+          <div class="lg:col-span-2">
+            <button id="heroSearchBtn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-charcoal text-white text-xs uppercase tracking-[0.14em] font-semibold hover:bg-champagne transition-colors h-[42px]">
+              Search Portfolio
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FEATURED LISTINGS PORTFOLIO (#properties) ==================== -->
+  <section id="properties" class="py-20 lg:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-hairline">
+      <div>
+        <span class="text-xs uppercase tracking-[0.22em] text-champagne font-semibold">Selected Portfolio</span>
+        <h2 class="font-serif-editorial text-3xl sm:text-4xl text-charcoal font-medium mt-2">
+          Distinguished Constructed Residences
+        </h2>
+      </div>
+
+      <!-- Quick Country Pills -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" data-quick-country="All" class="quick-country-btn px-4 py-2 rounded-lg text-xs uppercase tracking-[0.12em] font-medium border border-charcoal bg-charcoal text-white transition-colors">All (11)</button>
+        <button type="button" data-quick-country="France" class="quick-country-btn px-4 py-2 rounded-lg text-xs uppercase tracking-[0.12em] font-medium border border-hairline bg-white text-slateink hover:border-champagne transition-colors">France</button>
+        <button type="button" data-quick-country="United Kingdom" class="quick-country-btn px-4 py-2 rounded-lg text-xs uppercase tracking-[0.12em] font-medium border border-hairline bg-white text-slateink hover:border-champagne transition-colors">United Kingdom</button>
+        <button type="button" data-quick-country="United States" class="quick-country-btn px-4 py-2 rounded-lg text-xs uppercase tracking-[0.12em] font-medium border border-hairline bg-white text-slateink hover:border-champagne transition-colors">United States</button>
+        <button type="button" data-quick-country="Australia" class="quick-country-btn px-4 py-2 rounded-lg text-xs uppercase tracking-[0.12em] font-medium border border-hairline bg-white text-slateink hover:border-champagne transition-colors">Australia</button>
+      </div>
+    </div>
+
+    <!-- Active Filter Status Bar -->
+    <div class="flex items-center justify-between py-5 text-xs text-slateink">
+      <p id="resultsCount">Showing 11 of 11 curated residences</p>
+      <button id="resetFiltersBtn" type="button" class="hidden text-champagneDark hover:underline font-medium">
+        Reset all filters
+      </button>
+    </div>
+
+    <!-- Listings Grid -->
+    <div id="listingsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <!-- Rendered dynamically via JavaScript -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden text-center py-20 bg-white rounded-2xl border border-hairline">
+      <p class="font-serif-editorial text-2xl text-charcoal">No residences match your current criteria.</p>
+      <p class="text-sm text-slateink mt-2">Try adjusting your country, bedroom count, or search keyword.</p>
+      <button id="emptyResetBtn" type="button" class="mt-6 px-6 py-2.5 rounded-lg bg-charcoal text-white text-xs uppercase tracking-[0.14em] font-medium hover:bg-champagne transition-colors">
+        View All Listings
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== GLOBAL REGIONS SHOWCASE (#regions) ==================== -->
+  <section id="regions" class="py-20 bg-alabaster border-y border-hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-12">
+        <span class="text-xs uppercase tracking-[0.22em] text-champagne font-semibold">Global Presence</span>
+        <h2 class="font-serif-editorial text-3xl sm:text-4xl text-charcoal font-medium mt-2">
+          Four Premier Residential Markets
+        </h2>
+        <p class="text-sm sm:text-base text-slateink mt-3 leading-relaxed">
+          Select a jurisdiction below to filter our constructed residential inventory across Europe, North America, and Asia-Pacific.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- France -->
+        <button type="button" data-region-card="France" class="region-card group relative h-80 rounded-2xl overflow-hidden text-left border border-hairline shadow-satin focus:outline-none">
+          <img
+            src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1000&q=80"
+            alt="France Luxury Real Estate"
+            class="w-full h-full object-cover card-img-zoom"
+            onerror="this.onerror=null;this.src='https://placehold.co/800x600/14181F/B89B5E?text=France';"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-charcoal/30 to-transparent"></div>
+          <div class="absolute bottom-0 inset-x-0 p-6">
+            <span class="inline-block px-2.5 py-1 rounded-md bg-white/15 backdrop-blur-sm text-white text-[11px] uppercase tracking-[0.16em] mb-2">
+              3 Active Listings
+            </span>
+            <h3 class="font-serif-editorial text-2xl text-white font-medium">France</h3>
+            <p class="text-xs text-white/80 mt-1">Paris 8th · Loire Valley · French Riviera</p>
+            <span class="inline-flex items-center gap-1.5 text-champagne text-xs uppercase tracking-[0.14em] font-semibold mt-4 group-hover:translate-x-1 transition-transform">
+              Explore France &rarr;
+            </span>
+          </div>
+        </button>
+
+        <!-- United Kingdom -->
+        <button type="button" data-region-card="United Kingdom" class="region-card group relative h-80 rounded-2xl overflow-hidden text-left border border-hairline shadow-satin focus:outline-none">
+          <img
+            src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1000&q=80"
+            alt="United Kingdom Luxury Real Estate"
+            class="w-full h-full object-cover card-img-zoom"
+            onerror="this.onerror=null;this.src='https://placehold.co/800x600/14181F/B89B5E?text=United+Kingdom';"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-charcoal/30 to-transparent"></div>
+          <div class="absolute bottom-0 inset-x-0 p-6">
+            <span class="inline-block px-2.5 py-1 rounded-md bg-white/15 backdrop-blur-sm text-white text-[11px] uppercase tracking-[0.16em] mb-2">
+              2 Active Listings
+            </span>
+            <h3 class="font-serif-editorial text-2xl text-white font-medium">United Kingdom</h3>
+            <p class="text-xs text-white/80 mt-1">Belgravia, London · The Cotswolds</p>
+            <span class="inline-flex items-center gap-1.5 text-champagne text-xs uppercase tracking-[0.14em] font-semibold mt-4 group-hover:translate-x-1 transition-transform">
+              Explore United Kingdom &rarr;
+            </span>
+          </div>
+        </button>
+
+        <!-- United States -->
+        <button type="button" data-region-card="United States" class="region-card group relative h-80 rounded-2xl overflow-hidden text-left border border-hairline shadow-satin focus:outline-none">
+          <img
+            src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1000&q=80"
+            alt="United States Luxury Real Estate"
+            class="w-full h-full object-cover card-img-zoom"
+            onerror="this.onerror=null;this.src='https://placehold.co/800x600/14181F/B89B5E?text=United+States';"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-charcoal/30 to-transparent"></div>
+          <div class="absolute bottom-0 inset-x-0 p-6">
+            <span class="inline-block px-2.5 py-1 rounded-md bg-white/15 backdrop-blur-sm text-white text-[11px] uppercase tracking-[0.16em] mb-2">
+              3 Active Listings
+            </span>
+            <h3 class="font-serif-editorial text-2xl text-white font-medium">United States</h3>
+            <p class="text-xs text-white/80 mt-1">Manhattan · Los Angeles · Aspen</p>
+            <span class="inline-flex items-center gap-1.5 text-champagne text-xs uppercase tracking-[0.14em] font-semibold mt-4 group-hover:translate-x-1 transition-transform">
+              Explore United States &rarr;
+            </span>
+          </div>
+        </button>
+
+        <!-- Australia -->
+        <button type="button" data-region-card="Australia" class="region-card group relative h-80 rounded-2xl overflow-hidden text-left border border-hairline shadow-satin focus:outline-none">
+          <img
+            src="https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&w=1000&q=80"
+            alt="Australia Luxury Real Estate"
+            class="w-full h-full object-cover card-img-zoom"
+            onerror="this.onerror=null;this.src='https://placehold.co/800x600/14181F/B89B5E?text=Australia';"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-charcoal/30 to-transparent"></div>
+          <div class="absolute bottom-0 inset-x-0 p-6">
+            <span class="inline-block px-2.5 py-1 rounded-md bg-white/15 backdrop-blur-sm text-white text-[11px] uppercase tracking-[0.16em] mb-2">
+              3 Active Listings
+            </span>
+            <h3 class="font-serif-editorial text-2xl text-white font-medium">Australia</h3>
+            <p class="text-xs text-white/80 mt-1">Sydney Harbour · Melbourne · Byron Bay</p>
+            <span class="inline-flex items-center gap-1.5 text-champagne text-xs uppercase tracking-[0.14em] font-semibold mt-4 group-hover:translate-x-1 transition-transform">
+              Explore Australia &rarr;
+            </span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ABOUT OUR AGENCY & LEADERSHIP (#about) ==================== -->
+  <section id="about" class="py-20 lg:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+
+      <!-- Left: Agency Narrative & Metrics -->
+      <div class="lg:col-span-7 space-y-8">
+        <div>
+          <span class="text-xs uppercase tracking-[0.22em] text-champagne font-semibold">The Brokerage</span>
+          <h2 class="font-serif-editorial text-3xl sm:text-4xl lg:text-5xl text-charcoal font-medium mt-2">
+            About Our Agency
+          </h2>
+        </div>
+
+        <div class="space-y-5 text-base sm:text-lg text-slateink leading-relaxed font-light">
+          <p>
+            At Double Homes Properties, we specialize in the acquisition, management, and sale of premium residential assets. Based on a foundation of trust and market expertise, we guide our clients through the complex landscape of high-value real estate.
+          </p>
+          <p>
+            Whether you are looking for a sleek urban penthouse or a quiet countryside estate, our team ensures that "home" is more than a place; it's an investment in your future.
+          </p>
+        </div>
+
+        <!-- Agency Metrics Bar -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-hairline">
+          <div class="bg-white rounded-xl border border-hairline p-4">
+            <p class="font-serif-editorial text-2xl sm:text-3xl text-charcoal font-semibold">$1.4B+</p>
+            <p class="text-xs text-slateink mt-1">Assets Advised</p>
+          </div>
+          <div class="bg-white rounded-xl border border-hairline p-4">
+            <p class="font-serif-editorial text-2xl sm:text-3xl text-charcoal font-semibold">4</p>
+            <p class="text-xs text-slateink mt-1">Global Markets (FR · UK · US · AU)</p>
+          </div>
+          <div class="bg-white rounded-xl border border-hairline p-4">
+            <p class="font-serif-editorial text-2xl sm:text-3xl text-charcoal font-semibold">18+</p>
+            <p class="text-xs text-slateink mt-1">Years Market Expertise</p>
+          </div>
+          <div class="bg-white rounded-xl border border-hairline p-4">
+            <p class="font-serif-editorial text-2xl sm:text-3xl text-charcoal font-semibold">98%</p>
+            <p class="text-xs text-slateink mt-1">Client Retention</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Executive Leadership / Founder & CEO Card -->
+      <div id="leadership" class="lg:col-span-5 scroll-mt-28">
+        <div class="bg-white rounded-2xl border border-hairline overflow-hidden shadow-satin">
+          <div class="relative aspect-[4/4.3] bg-alabaster overflow-hidden">
+            <img
+              id="directorPortrait"
+              src="WhatsApp Image 2026-12-04 at 12.29.41 AM (1)_3.jpeg"
+              alt="Mehmet Ahmet — Founder & Chief Executive Officer, Double Homes Properties"
+              class="w-full h-full object-cover object-top"
+              onerror="this.onerror=null;this.src='https://placehold.co/800x900/14181F/B89B5E?text=Mehmet+Ahmet';"
+            />
+            <!-- Subtle Upload / Replace Portrait Button -->
+            <label for="portraitUpload" class="cursor-pointer absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-charcoal/80 hover:bg-charcoal text-white text-[11px] uppercase tracking-[0.1em] backdrop-blur-sm transition-colors">
+              <svg class="w-3.5 h-3.5 text-champagne" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+              </svg>
+              Replace Portrait
+            </label>
+            <input id="portraitUpload" type="file" accept="image/*" class="hidden" />
+          </div>
+
+          <div class="p-6 sm:p-7">
+            <span class="text-[11px] uppercase tracking-[0.18em] text-champagne font-semibold">Founder &amp; Chief Executive Officer</span>
+            <h3 class="font-serif-editorial text-2xl text-charcoal font-medium mt-1">Mehmet Ahmet</h3>
+            <blockquote class="mt-4 pl-4 border-l-2 border-champagne text-sm text-slateink italic leading-relaxed">
+              "Property is the most tangible asset one can own. My mission at Double Homes is to ensure every transaction is handled with the precision and luxury our clients deserve. We don't just close deals; we build legacies."
+            </blockquote>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== PRIVATE INQUIRY (#contact) ==================== -->
+  <section id="contact" class="py-20 lg:py-28 bg-alabaster border-t border-hairline">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <span class="text-xs uppercase tracking-[0.22em] text-champagne font-semibold">Private Client Desk</span>
+        <h2 class="font-serif-editorial text-3xl sm:text-4xl text-charcoal font-medium mt-2">
+          Request a Private Consultation
+        </h2>
+        <p class="text-sm text-slateink mt-2.5">
+          All inquiries are handled in strict confidence for private viewings, dossiers, and residential acquisitions across France, the United Kingdom, the United States, and Australia.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-hairline p-7 sm:p-10 shadow-satin">
+        <form id="contactForm" class="space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="contactName" class="block text-xs uppercase tracking-[0.12em] text-slateink font-semibold mb-1.5">Full Name</label>
+              <input id="contactName" name="name" type="text" required placeholder="e.g. Claire Beaumont" class="w-full rounded-xl border border-hairline bg-ivory/60 px-4 py-3 text-sm text-charcoal focus:outline-none focus:border-champagne" />
+            </div>
+            <div>
+              <label for="contactEmail" class="block text-xs uppercase tracking-[0.12em] text-slateink font-semibold mb-1.5">Email Address</label>
+              <input id="contactEmail" name="email" type="email" required placeholder="name@domain.com" class="w-full rounded-xl border border-hairline bg-ivory/60 px-4 py-3 text-sm text-charcoal focus:outline-none focus:border-champagne" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="contactRegion" class="block text-xs uppercase tracking-[0.12em] text-slateink font-semibold mb-1.5">Preferred Region</label>
+              <select id="contactRegion" name="region" class="w-full rounded-xl border border-hairline bg-ivory/60 px-4 py-3 text-sm text-charcoal focus:outline-none focus:border-champagne">
+                <option value="France">France</option>
+                <option value="United Kingdom">United Kingdom</option>
+                <option value="United States">United States</option>
+                <option value="Australia">Australia</option>
+                <option value="Multi-Region Portfolio">Multi-Region Portfolio</option>
+              </select>
+            </div>
+            <div>
+              <label for="contactInterest" class="block text-xs uppercase tracking-[0.12em] text-slateink font-semibold mb-1.5">Interest Type</label>
+              <select id="contactInterest" name="interest" class="w-full rounded-xl border border-hairline bg-ivory/60 px-4 py-3 text-sm text-charcoal focus:outline-none focus:border-champagne">
+                <option value="Private Acquisition">Private Acquisition</option>
+                <option value="Asset & Portfolio Management">Asset &amp; Portfolio Management</option>
+                <option value="Exclusive Property Sale">Exclusive Property Sale</option>
+                <option value="Private Viewing Request">Private Viewing Request</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="contactMessage" class="block text-xs uppercase tracking-[0.12em] text-slateink font-semibold mb-1.5">Message / Requirements</label>
+            <textarea id="contactMessage" name="message" rows="4" required placeholder="Share your preferred timeline, architectural criteria, or specific listing of interest..." class="w-full rounded-xl border border-hairline bg-ivory/60 px-4 py-3 text-sm text-charcoal focus:outline-none focus:border-champagne"></textarea>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
+            <button id="contactSubmitBtn" type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-charcoal text-white text-xs uppercase tracking-[0.16em] font-semibold hover:bg-champagne transition-colors disabled:opacity-60 disabled:cursor-not-allowed">
+              Submit Private Inquiry
+            </button>
+            <p class="text-xs text-slateink">
+              Direct Desk:
+              <a id="directDeskEmailLink" href="mailto:inquiries@doublehomesproperties.com" class="text-champagneDark font-medium hover:underline">
+                inquiries@doublehomesproperties.com
+              </a>
+            </p>
+          </div>
+
+          <!-- Instant Confirmation Feedback -->
+          <div id="contactSuccess" class="hidden rounded-xl border border-champagne/40 bg-ivory p-4 text-sm text-charcoal">
+            <p id="contactSuccessTitle" class="font-medium text-champagneDark">Thank you. Your private inquiry has been dispatched.</p>
+            <p id="contactSuccessDetail" class="text-xs text-slateink mt-1">Our senior team will respond within 4 business hours.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-charcoal text-white/80 pt-16 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+        <!-- Brand Summary -->
+        <div class="lg:col-span-5">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg border border-champagne/60 flex items-center justify-center">
+              <svg class="w-4 h-4 text-champagne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M3 20V10L10 4L17 10V20" />
+                <path d="M9 20V13L15 8L21 13V20" />
+                <line x1="2" y1="20" x2="22" y2="20" />
+              </svg>
+            </div>
+            <div>
+              <span class="font-serif-editorial text-base tracking-[0.14em] text-white font-semibold block leading-none">DOUBLE HOMES</span>
+              <span class="text-[10px] tracking-[0.26em] uppercase text-champagne">Properties</span>
+            </div>
+          </div>
+          <p class="text-sm text-white/65 leading-relaxed mt-4 max-w-md">
+            International residential brokerage and asset management across France, the United Kingdom, the United States, and Australia. Discretion, architectural pedigree, and enduring value.
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="lg:col-span-3">
+          <h4 class="text-xs uppercase tracking-[0.18em] text-champagne font-semibold mb-4">Navigation</h4>
+          <ul class="space-y-2.5 text-sm text-white/70">
+            <li><a href="#home" class="hover:text-white transition-colors">Home</a></li>
+            <li><a href="#properties" class="hover:text-white transition-colors">Portfolio</a></li>
+            <li><a href="#about" class="hover:text-white transition-colors">About Our Agency</a></li>
+            <li><a href="#leadership" class="hover:text-white transition-colors">Leadership</a></li>
+            <li><a href="#contact" class="hover:text-white transition-colors">Private Inquiry</a></li>
+          </ul>
+        </div>
+
+        <!-- Newsletter -->
+        <div class="lg:col-span-4">
+          <h4 class="text-xs uppercase tracking-[0.18em] text-champagne font-semibold mb-4">Private Market Dispatch</h4>
+          <p class="text-sm text-white/65 mb-4">Receive quarterly insights and off-market residential dossiers.</p>
+          <form id="newsletterForm" class="flex flex-col sm:flex-row gap-2.5">
+            <input id="newsletterEmail" type="email" required placeholder="Your email address" class="flex-1 rounded-lg bg-white/10 border border-white/15 px-3.5 py-2.5 text-sm text-white placeholder:text-white/45 focus:outline-none focus:border-champagne" />
+            <button type="submit" class="px-5 py-2.5 rounded-lg bg-champagne text-charcoal text-xs uppercase tracking-[0.14em] font-semibold hover:bg-white transition-colors">
+              Subscribe
+            </button>
+          </form>
+          <p id="newsletterFeedback" class="hidden text-xs text-champagne mt-2.5">Subscribed to the Double Homes Private Dispatch.</p>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/50">
+        <p>&copy; <span id="currentYear">2026</span> Double Homes Properties. All rights reserved.</p>
+        <p>Paris · London · New York · Sydney</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== PROPERTY DETAIL MODAL ==================== -->
+  <div id="propertyModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-charcoal/75 backdrop-blur-sm overflow-y-auto">
+    <div class="relative bg-ivory rounded-2xl border border-hairline max-w-5xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+      <!-- Close Button -->
+      <button id="closeModalBtn" type="button" aria-label="Close dossier" class="sticky top-4 float-right mr-4 mt-4 z-20 w-10 h-10 rounded-full bg-white/95 border border-hairline text-charcoal hover:bg-charcoal hover:text-white flex items-center justify-center transition-colors shadow-sm">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Modal Content Container -->
+      <div id="modalBody" class="clear-both">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden items-center gap-3 px-4 py-3 rounded-xl bg-charcoal text-white text-xs font-medium shadow-lg border border-white/10">
+    <span class="w-2 h-2 rounded-full bg-champagne"></span>
+    <span id="toastMessage">Notification</span>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    (() => {
+      // ---------- 0. EMAIL DELIVERY CONFIGURATION ----------
+      // Update recipientEmail below to the inbox where you want all website inquiries delivered.
+      const FORM_EMAIL_CONFIG = {
+        recipientEmail: 'inquiries@doublehomesproperties.com',
+        useFormSubmitAjax: true // Sends silently via FormSubmit.co (no backend needed), with automatic mailto fallback
+      };
+
+      // ---------- 1. APPLICATION STATE ----------
+      let showSavedOnly = false;
+      const savedIds = new Set();
+      let toastTimer = null;
+
+      // ---------- 2. CURATED CONSTRUCTED RESIDENCES DATA (11 LISTINGS) ----------
+      const PROPERTIES = [
+        // --- FRANCE (3) ---
+        {
+          id: 'fr-valencay',
+          title: 'Château de Valençay Estate',
+          location: 'Loire Valley, France',
+          country: 'France',
+          type: 'Countryside Estate',
+          beds: 8,
+          baths: 9,
+          area: '1,180 m² · 14 Hectares',
+          yearBuilt: 1842,
+          badge: "Founder's Selection",
+          image: 'WhatsApp Image 2026-12-04 at 12.29.41 AM_2.jpg',
+          fallbackImage: 'https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?auto=format&fit=crop&w=1200&q=85',
+          founderNote: 'On-site estate inspection by Founder & CEO Mehmet Ahmet — Loire Valley limestone heritage residence.',
+          description: 'A restored 19th-century limestone château framed by manicured formal parterres, private woodland, and a guest orangery. Offering rare architectural provenance with discreet modern systems throughout.',
+          amenities: ['Private Limestone Courtyard', 'Heated Lap Pool & Orangery', 'Climate-Controlled Wine Vault', 'Equestrian Stables', 'Caretaker Cottage', 'Helipad Clearance']
+        },
+        {
+          id: 'fr-paris-8',
+          title: 'Hôtel Particulier Avenue Montaigne',
+          location: 'Paris 8th Arrondissement, France',
+          country: 'France',
+          type: 'Urban Penthouse',
+          beds: 5,
+          baths: 6,
+          area: '540 m² · Rooftop Terrace',
+          yearBuilt: 1908,
+          badge: 'Exclusive Mandate',
+          image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85',
+          fallbackImage: 'https://placehold.co/1200x800/14181F/B89B5E?text=Paris+Penthouse',
+          description: 'Occupying the top two floors of a Haussmannian stone residence, this duplex penthouse blends herringbone oak parquet and 4.2-meter ceilings with unobstructed views over the Eiffel Tower.',
+          amenities: ['Private Elevator Access', 'Panoramic Eiffel Terrace', '24-Hour Concierge', 'Private Spa & Hammam', 'Underground Chauffeur Garage', 'Bespoke Bulthaup Kitchen']
+        },
+        {
+          id: 'fr-cap-ferrat',
+          title: 'Villa Lumière Saint-Jean-Cap-Ferrat',
+          location: 'French Riviera, France',
+          country: 'France',
+          type: 'Coastal Villa',
+          beds: 6,
+          baths: 7,
+          area: '760 m² · Mediterranean Seafront',
+          yearBuilt: 2021,
+          badge: 'Private Offering',
+          image: 'https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=1200&q=85',
+          fallbackImage: 'https://placehold.co/1200x800/14181F/B89B5E?text=Cap+Ferrat+Villa',
+          description: 'Cantilevered travertine terraces cascade down toward the Mediterranean in this contemporary coastal sanctuary, featuring glass-walled reception galleries and a private sea-level boat mooring.',
+          amenities: ['Infinity Saltwater Pool', 'Private Sea Access & Mooring', 'Outdoor Summer Pavilion', 'Home Cinema', 'Full Domotic Security', 'Landscaped Olive Groves']
+        },
+
+        // --- UNITED KINGDOM (2) ---
+        {
+          id: 'uk-belgravia',
+          title: 'Eaton Square Grade II Townhouse',
+          location: 'Belgravia, London, United Kingdom',
+          country: 'United Kingdom',
+          type: 'Urban Penthouse',
+          beds: 6,
+          baths: 7,
+          area: '890 m² · Private Garden & Mews',
+          yearBuilt: 1854,
+          badge: 'Prime London',
+          image: 'https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1200&q=85',
+          fallbackImage: 'https://placehold.co/1200x800/14181F/B89B5E?text=Belgravia+Townhouse',
+          description: 'A white-stucco Grade II listed Belgravia residence spanning six luminous levels with a south-facing walled garden, subterranean leisure suite, and an adjoining private mews house.',
+          amenities: ['15-Meter Indoor Pool', 'Private Passenger Lift', 'Walled South-Facing Garden', 'Adjoining Mews House', 'Wine Cellar & Tasting Room', '24-Hour Square Security']
+        },
+        {
+          id: 'uk-cotswolds',
+          title: 'Windrush Manor Limestone Estate',
+          location: 'The Cotswolds, United Kingdom',
+          country: 'United Kingdom',
+          type: 'Countryside Estate',
+          beds: 7,
+          baths: 7,
+          area: '940 m² · 32 Acres',
+          yearBuilt: 1786,
+          badge: 'Private Offering',
+          image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=85',
+          fallbackImage: 'https://placehold.co/1200x800/14181F/B89B5E?text=Cotswolds+Manor',
+          description: 'Constructed from honey-hued Cotswold stone and set within rolling private parkland, Windrush Manor pairs Georgian proportions with a newly commissioned glass garden room and tennis court.',
+          amenities: ['32 Acres of Parkland', 'All-Weather Tennis Court', 'Coach House Guest Suite', 'Walled Kitchen Garden', 'Drawing Room with Open Hearth', 'Private Helipad']
+        },
+
+        // --- UNITED STATES (3) ---
+        {
+          id: 'us-manhattan',
+          title: 'The Crown Residence on Fifth Avenue',
+          location: 'Upper East Side, Manhattan, USA',
+          country: 'United States',
+          type: 'Urban Penthouse',
+          beds: 5,
+          baths: 6,
+          area: '6,850 sq ft · Central Park Views',
+          yearBuilt: 2019,
+          badge: 'Private Offering',
+          image: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=85',
+          fallbackImage: 'https://placehold.co/1200x800/14181F/B89B5E?text=Manhattan+Penthouse',
+          description: 'Full-floor limestone tower residence overlooking Central Park with 360-degree skyline vistas, gallery-grade lighting, private elevator landing, and white-glove residential services.',
+          amenities: ['Central Park Panorama', 'Private Elevator Landing', 'Library & Study', 'Residents-Only Fitness Club', 'Valet Porte-Cochère', 'Climate-Controlled Art Storage']
+        },
+        {
+          id: 'us-beverly-hills',
+          title: 'Trousdale Architectural Pavilion',
+          location: 'Beverly Hills, Los Angeles, USA',
+          country: 'United States',
+          type: 'Modern Residence',
+          beds: 6,
+          baths: 8,
+          area: '11,200 sq ft · City-to-Ocean Views',
+          yearBuilt: 2023,
+          badge: 'Newly Constructed',
+          image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85',
+          fallbackImage: 'https://placehold.co/1200x800/14181F/B89B5E?text=Beverly+Hills+Pavilion',
+          description: 'A single-story architectural masterwork defined by warm Roman travertine, disappearing Fleetwood glass walls, a zero-edge infinity pool, and a subterranean gallery garage for eight motorcars.',
+          amenities: ['Zero-Edge Infinity Pool', '8-Car Subterranean Gallery', 'Wellness Spa & Cold Plunge', 'Dolby Atmos Screening Room', 'Outdoor Chef Kitchen', 'Gated Motor Court']
+        },
+        {
+          id: 'us-aspen',
+          title: 'Red Mountain Alpine Compound',
+          location: 'Aspen, Colorado, USA',
+          country: 'United States',
+          type: 'Countryside Estate',
+          beds: 7,
+          baths: 8,
+          area: '9,600 sq ft · Mountain Panorama',
+          yearBuilt: 2022,
+          badge: 'Exclusive Mandate',
+          image: 'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1200&q=85',
+          fallbackImage: 'https://placehold.co/1200x800/14181F/B89B5E?text=Aspen+Estate',
+          description: 'Reclaimed European oak and board-formed concrete frame sweeping views of Ajax Mountain. Engineered for effortless four-season living with snowmelt stone terraces and a dedicated ski lounge.',
+          amenities: ['Heated Snowmelt Terraces', 'Private Ski & Gear Lounge', 'Outdoor Cedar Hot Tub', 'Glass Wine Room', 'Private Hiking Trail Access', 'Backup Geothermal Power']
+        },
+
+        // --- AUSTRALIA (3) ---
+        {
+          id: 'au-sydney',
+          title: 'Point Piper Harbourfront Residence',
+          location: 'Sydney Harbour, Australia',
+          country: 'Australia',
+          type: 'Coastal Villa',
+          beds: 5,
+          baths: 6,
+          area: '920 m² · Deepwater Jetty',
+          yearBuilt: 2022,
+          badge: 'Waterfront',
+          image: 'https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1200&q=85',
+          fallbackImage: 'https://placehold.co/1200x800/14181F/B89B5E?text=Sydney+Harbour',
+          description: 'Commanding uninterrupted views of the Sydney Opera House and Harbour Bridge, this sculpted sandstone and glass residence includes a private deepwater jetty, boathouse, and resort-scale harbour pool.',
+          amenities: ['Private Deepwater Jetty', 'Harbourside Boathouse', 'Infinity Edge Pool', 'Commercial-Grade Cellar', 'Internal Glass Lift', '4-Car Security Garage']
+        },
+        {
+          id: 'au-melbourne',
+          title: 'Toorak Modernist Sanctuary',
+          location: 'Toorak, Melbourne, Australia',
+          country: 'Australia',
+          type: 'Modern Residence',
+          beds: 5,
+          baths: 6,
+          area: '810 m² · Landscaped Grounds',
+          yearBuilt: 2024,
+          badge: 'Newly Constructed',
+          image: 'https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=1200&q=85',
+          fallbackImage: 'https://placehold.co/1200x800/14181F/B89B5E?text=Toorak+Residence',
+          description: 'Positioned along Toorak’s most prestigious tree-lined boulevard, this newly completed architectural home showcases monolithic limestone facades, a sunken courtyard garden, and bespoke joinery.',
+          amenities: ['20m Heated Lap Pool', 'Private Gym & Sauna', 'Sunken Botanical Courtyard', 'Butler’s Scullery', 'Executive Home Office', '6-Car Basement Garage']
+        },
+        {
+          id: 'au-byron-bay',
+          title: 'Wategos Headland Coastal Estate',
+          location: 'Byron Bay, Australia',
+          country: 'Australia',
+          type: 'Coastal Villa',
+          beds: 4,
+          baths: 5,
+          area: '640 m² · Pacific Ocean Views',
+          yearBuilt: 2023,
+          badge: 'Private Offering',
+          image: 'https://images.unsplash.com/photo-1600573472591-ee6b68d14c68?auto=format&fit=crop&w=1200&q=85',
+          fallbackImage: 'https://placehold.co/1200x800/14181F/B89B5E?text=Byron+Bay+Villa',
+          description: 'Elevated above Wategos Beach with panoramic Pacific views, this serene coastal retreat integrates natural spotted gum timber, off-form concrete, and breezy indoor-outdoor pavilions.',
+          amenities: ['Direct Beach Track Access', 'Ocean-View Plunge Pool', 'Outdoor Rain Shower', 'Self-Contained Guest Pavilion', 'Solar & Battery Microgrid', 'Landscaped Native Gardens']
+        }
+      ];
+
+      // ---------- 3. DOM REFERENCES ----------
+      const listingsGrid = document.getElementById('listingsGrid');
+      const resultsCount = document.getElementById('resultsCount');
+      const emptyState = document.getElementById('emptyState');
+      const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+      const emptyResetBtn = document.getElementById('emptyResetBtn');
+
+      const filterCountry = document.getElementById('filterCountry');
+      const filterType = document.getElementById('filterType');
+      const filterBeds = document.getElementById('filterBeds');
+      const filterKeyword = document.getElementById('filterKeyword');
+      const heroSearchBtn = document.getElementById('heroSearchBtn');
+
+      const savedFilterBtn = document.getElementById('savedFilterBtn');
+      const savedCountBadge = document.getElementById('savedCountBadge');
+
+      const propertyModal = document.getElementById('propertyModal');
+      const modalBody = document.getElementById('modalBody');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const menuIconOpen = document.getElementById('menuIconOpen');
+      const menuIconClose = document.getElementById('menuIconClose');
+
+      const portraitUpload = document.getElementById('portraitUpload');
+      const directorPortrait = document.getElementById('directorPortrait');
+
+      // ---------- 4. TOAST HELPER ----------
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toastMessage');
+        if (!toast || !toastMessage) return;
+        toastMessage.textContent = msg;
+        toast.classList.remove('hidden');
+        toast.classList.add('flex');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('hidden');
+          toast.classList.remove('flex');
+        }, 3200);
+      }
+
+      // ---------- 5. EMAIL CHANNEL DISPATCHER ----------
+      function buildMailtoUrl(subject, fields) {
+        const bodyLines = Object.entries(fields).map(([key, value]) => `${key}: ${value}`);
+        return `mailto:${encodeURIComponent(FORM_EMAIL_CONFIG.recipientEmail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
+      }
+
+      async function dispatchFormToEmail({ subject, fields, submitBtn, defaultBtnText }) {
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Dispatching...';
+        }
+
+        const mailtoUrl = buildMailtoUrl(subject, fields);
+
+        try {
+          if (!FORM_EMAIL_CONFIG.useFormSubmitAjax) {
+            throw new Error('AJAX disabled; using mailto fallback');
+          }
+
+          const response = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(FORM_EMAIL_CONFIG.recipientEmail)}`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify({
+              _subject: subject,
+              _template: 'table',
+              _captcha: 'false',
+              ...fields
+            })
+          });
+
+          if (!response.ok) {
+            throw new Error(`Delivery status ${response.status}`);
+          }
+
+          return { delivered: true, method: 'ajax', mailtoUrl };
+        } catch (err) {
+          // Fallback: open pre-filled email client so inquiries still reach the recipient inbox
+          window.location.href = mailtoUrl;
+          return { delivered: false, method: 'mailto', mailtoUrl };
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = defaultBtnText;
+          }
+        }
+      }
+
+      // ---------- 6. FILTER & RENDER LISTINGS ----------
+      function updateQuickCountryPills(selectedCountry) {
+        document.querySelectorAll('.quick-country-btn').forEach((btn) => {
+          const isMatch = btn.dataset.quickCountry === selectedCountry && !showSavedOnly;
+          btn.classList.toggle('bg-charcoal', isMatch);
+          btn.classList.toggle('text-white', isMatch);
+          btn.classList.toggle('border-charcoal', isMatch);
+          btn.classList.toggle('bg-white', !isMatch);
+          btn.classList.toggle('text-slateink', !isMatch);
+          btn.classList.toggle('border-hairline', !isMatch);
+        });
+      }
+
+      function updateSavedBadge() {
+        if (!savedCountBadge || !savedFilterBtn) return;
+        const count = savedIds.size;
+        if (count > 0) {
+          savedCountBadge.textContent = String(count);
+          savedCountBadge.classList.remove('hidden');
+        } else {
+          savedCountBadge.classList.add('hidden');
+        }
+        savedFilterBtn.classList.toggle('border-champagne', showSavedOnly);
+        savedFilterBtn.classList.toggle('text-champagneDark', showSavedOnly);
+      }
+
+      function renderListings() {
+        const country = filterCountry ? filterCountry.value : 'All';
+        const type = filterType ? filterType.value : 'All';
+        const minBeds = filterBeds ? Number(filterBeds.value) : 0;
+        const keyword = filterKeyword ? filterKeyword.value.trim().toLowerCase() : '';
+
+        const filtered = PROPERTIES.filter((p) => {
+          if (showSavedOnly && !savedIds.has(p.id)) return false;
+          if (country !== 'All' && p.country !== country) return false;
+          if (type !== 'All' && p.type !== type) return false;
+          if (minBeds > 0 && p.beds < minBeds) return false;
+          if (keyword) {
+            const haystack = `${p.title} ${p.location} ${p.country} ${p.type} ${p.description}`.toLowerCase();
+            if (!haystack.includes(keyword)) return false;
+          }
+          return true;
+        });
+
+        updateQuickCountryPills(country);
+
+        const isFiltered = showSavedOnly || country !== 'All' || type !== 'All' || minBeds > 0 || keyword !== '';
+        if (resetFiltersBtn) {
+          resetFiltersBtn.classList.toggle('hidden', !isFiltered);
+        }
+
+        if (resultsCount) {
+          resultsCount.textContent = showSavedOnly
+            ? `Showing ${filtered.length} saved residence${filtered.length === 1 ? '' : 's'}`
+            : `Showing ${filtered.length} of ${PROPERTIES.length} curated residences`;
+        }
+
+        if (filtered.length === 0) {
+          listingsGrid.innerHTML = '';
+          emptyState.classList.remove('hidden');
+          return;
+        }
+
+        emptyState.classList.add('hidden');
+
+        listingsGrid.innerHTML = filtered.map((p) => {
+          const isSaved = savedIds.has(p.id);
+          return `
+            <article class="group bg-white rounded-2xl border border-hairline overflow-hidden shadow-satin hover:shadow-satinHover transition-all duration-300 flex flex-col">
+              <!-- Image Header -->
+              <div class="relative aspect-[16/11] bg-alabaster overflow-hidden">
+                <img
+                  src="${p.image}"
+                  alt="${p.title}"
+                  class="w-full h-full object-cover card-img-zoom cursor-pointer"
+                  data-open-modal="${p.id}"
+                  onerror="this.onerror=null;this.src='${p.fallbackImage}';"
+                />
+                <div class="absolute top-3.5 left-3.5 flex items-center gap-2">
+                  <span class="px-2.5 py-1 rounded-md bg-charcoal/80 backdrop-blur-sm text-white text-[10px] uppercase tracking-[0.16em] font-medium">
+                    ${p.country}
+                  </span>
+                  ${p.badge ? `<span class="px-2.5 py-1 rounded-md bg-champagne/95 text-charcoal text-[10px] uppercase tracking-[0.14em] font-semibold">${p.badge}</span>` : ''}
+                </div>
+
+                <!-- Favorite Button -->
+                <button
+                  type="button"
+                  data-toggle-save="${p.id}"
+                  aria-label="Save residence"
+                  class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-white/90 hover:bg-white flex items-center justify-center shadow-sm transition-colors ${isSaved ? 'text-champagneDark' : 'text-slateink'}"
+                >
+                  <svg class="w-4 h-4" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Card Content -->
+              <div class="p-6 flex-1 flex flex-col">
+                <p class="text-[11px] uppercase tracking-[0.16em] text-champagne font-semibold">${p.type}</p>
+                <h3 class="font-serif-editorial text-xl text-charcoal font-medium mt-1 leading-snug cursor-pointer hover:text-champagneDark transition-colors" data-open-modal="${p.id}">
+                  ${p.title}
+                </h3>
+                <p class="text-xs text-slateink mt-1">${p.location}</p>
+
+                <!-- Key Specs -->
+                <div class="grid grid-cols-3 gap-2 py-4 my-4 border-y border-hairline text-xs text-slateink">
+                  <div>
+                    <span class="block text-charcoal font-semibold">${p.beds}</span>
+                    <span class="text-[10px] uppercase tracking-[0.1em]">Beds</span>
+                  </div>
+                  <div>
+                    <span class="block text-charcoal font-semibold">${p.baths}</span>
+                    <span class="text-[10px] uppercase tracking-[0.1em]">Baths</span>
+                  </div>
+                  <div>
+                    <span class="block text-charcoal font-semibold truncate" title="${p.area}">${p.area.split('·')[0].trim()}</span>
+                    <span class="text-[10px] uppercase tracking-[0.1em]">Interior</span>
+                  </div>
+                </div>
+
+                <!-- Footer Row (Private Offering — No Prices) -->
+                <div class="mt-auto flex items-center justify-between gap-3 pt-1">
+                  <div>
+                    <span class="block text-[10px] uppercase tracking-[0.16em] text-slateink">Valuation</span>
+                    <span class="font-serif-editorial text-sm text-charcoal font-medium">Upon Private Inquiry</span>
+                  </div>
+                  <button
+                    type="button"
+                    data-open-modal="${p.id}"
+                    class="px-4 py-2 rounded-lg border border-charcoal text-charcoal hover:bg-charcoal hover:text-white text-[11px] uppercase tracking-[0.14em] font-semibold transition-colors"
+                  >
+                    View Dossier
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function resetAllFilters() {
+        showSavedOnly = false;
+        if (filterCountry) filterCountry.value = 'All';
+        if (filterType) filterType.value = 'All';
+        if (filterBeds) filterBeds.value = '0';
+        if (filterKeyword) filterKeyword.value = '';
+        updateSavedBadge();
+        renderListings();
+      }
+
+      // ---------- 7. PROPERTY DOSSIER MODAL ----------
+      function openPropertyModal(propertyId) {
+        const p = PROPERTIES.find((item) => item.id === propertyId);
+        if (!p) return;
+
+        modalBody.innerHTML = `
+          <div class="p-6 sm:p-8 lg:p-10 pt-2">
+            <!-- Header Image -->
+            <div class="relative rounded-2xl overflow-hidden aspect-[16/9] bg-alabaster border border-hairline">
+              <img
+                src="${p.image}"
+                alt="${p.title}"
+                class="w-full h-full object-cover"
+                onerror="this.onerror=null;this.src='${p.fallbackImage}';"
+              />
+              <div class="absolute bottom-4 left-4 flex flex-wrap items-center gap-2">
+                <span class="px-3 py-1 rounded-md bg-charcoal/85 text-white text-[11px] uppercase tracking-[0.16em]">${p.country}</span>
+                <span class="px-3 py-1 rounded-md bg-champagne text-charcoal text-[11px] uppercase tracking-[0.14em] font-semibold">Private Offering</span>
+              </div>
+            </div>
+
+            ${p.founderNote ? `
+              <div class="mt-4 px-4 py-3 rounded-xl bg-alabaster border border-champagne/40 flex items-center gap-3 text-xs text-charcoal">
+                <span class="w-2 h-2 rounded-full bg-champagne shrink-0"></span>
+                <span><strong>Founder's Selection:</strong> ${p.founderNote}</span>
+              </div>
+            ` : ''}
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-8">
+              <!-- Left Column: Specs & Narrative -->
+              <div class="lg:col-span-7 space-y-6">
+                <div>
+                  <span class="text-xs uppercase tracking-[0.18em] text-champagne font-semibold">${p.type} · Built ${p.yearBuilt}</span>
+                  <h3 class="font-serif-editorial text-2xl sm:text-3xl text-charcoal font-medium mt-1">${p.title}</h3>
+                  <p class="text-sm text-slateink mt-1">${p.location}</p>
+                </div>
+
+                <div class="grid grid-cols-3 gap-4 py-4 border-y border-hairline text-center">
+                  <div class="bg-white rounded-xl border border-hairline p-3">
+                    <span class="block font-serif-editorial text-xl text-charcoal font-semibold">${p.beds}</span>
+                    <span class="text-[10px] uppercase tracking-[0.14em] text-slateink">Bedrooms</span>
+                  </div>
+                  <div class="bg-white rounded-xl border border-hairline p-3">
+                    <span class="block font-serif-editorial text-xl text-charcoal font-semibold">${p.baths}</span>
+                    <span class="text-[10px] uppercase tracking-[0.14em] text-slateink">Bathrooms</span>
+                  </div>
+                  <div class="bg-white rounded-xl border border-hairline p-3">
+                    <span class="block font-serif-editorial text-base sm:text-lg text-charcoal font-semibold">${p.area.split('·')[0].trim()}</span>
+                    <span class="text-[10px] uppercase tracking-[0.14em] text-slateink">Living Area</span>
+                  </div>
+                </div>
+
+                <div>
+                  <h4 class="text-xs uppercase tracking-[0.16em] text-charcoal font-semibold mb-2">Architectural Overview</h4>
+                  <p class="text-sm text-slateink leading-relaxed">${p.description}</p>
+                </div>
+
+                <div>
+                  <h4 class="text-xs uppercase tracking-[0.16em] text-charcoal font-semibold mb-3">Distinguished Amenities</h4>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    ${p.amenities.map((amenity) => `
+                      <div class="flex items-center gap-2 text-xs text-slateink bg-white px-3 py-2 rounded-lg border border-hairline">
+                        <span class="w-1.5 h-1.5 rounded-full bg-champagne shrink-0"></span>
+                        <span>${amenity}</span>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Column: Schedule Private Viewing Form -->
+              <div class="lg:col-span-5">
+                <div class="bg-white rounded-2xl border border-hairline p-6 shadow-satin">
+                  <span class="text-[10px] uppercase tracking-[0.18em] text-champagne font-semibold">Confidential Access</span>
+                  <h4 class="font-serif-editorial text-xl text-charcoal font-medium mt-1">Schedule Private Viewing</h4>
+                  <p class="text-xs text-slateink mt-1.5">
+                    Valuation and full architectural dossier are provided exclusively upon private inquiry.
+                  </p>
+
+                  <form id="modalViewingForm" class="mt-6 space-y-4">
+                    <div>
+                      <label class="block text-[11px] uppercase tracking-[0.12em] text-slateink font-semibold mb-1">Selected Residence</label>
+                      <input id="modalViewingResidence" type="text" readonly value="${p.title} (${p.location})" class="w-full rounded-lg border border-hairline bg-alabaster px-3.5 py-2.5 text-xs text-charcoal font-medium" />
+                    </div>
+                    <div>
+                      <label class="block text-[11px] uppercase tracking-[0.12em] text-slateink font-semibold mb-1">Your Name</label>
+                      <input id="modalViewingName" type="text" required placeholder="Full name" class="w-full rounded-lg border border-hairline bg-ivory/60 px-3.5 py-2.5 text-xs text-charcoal focus:outline-none focus:border-champagne" />
+                    </div>
+                    <div>
+                      <label class="block text-[11px] uppercase tracking-[0.12em] text-slateink font-semibold mb-1">Email Address</label>
+                      <input id="modalViewingEmail" type="email" required placeholder="name@domain.com" class="w-full rounded-lg border border-hairline bg-ivory/60 px-3.5 py-2.5 text-xs text-charcoal focus:outline-none focus:border-champagne" />
+                    </div>
+                    <div>
+                      <label class="block text-[11px] uppercase tracking-[0.12em] text-slateink font-semibold mb-1">Preferred Date</label>
+                      <input id="modalViewingDate" type="date" required class="w-full rounded-lg border border-hairline bg-ivory/60 px-3.5 py-2.5 text-xs text-charcoal focus:outline-none focus:border-champagne" />
+                    </div>
+                    <button id="modalViewingSubmitBtn" type="submit" class="w-full py-3 rounded-xl bg-charcoal text-white text-xs uppercase tracking-[0.14em] font-semibold hover:bg-champagne transition-colors disabled:opacity-60 disabled:cursor-not-allowed">
+                      Request Viewing Dossier
+                    </button>
+                    <div id="modalViewingSuccess" class="hidden rounded-lg border border-champagne/40 bg-ivory p-3 text-xs text-charcoal">
+                      Viewing request dispatched for <strong>${p.title}</strong>. Our senior desk will coordinate access shortly.
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        // Bind viewing form submission to email channel
+        const modalViewingForm = document.getElementById('modalViewingForm');
+        if (modalViewingForm) {
+          modalViewingForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const submitBtn = document.getElementById('modalViewingSubmitBtn');
+            const successBox = document.getElementById('modalViewingSuccess');
+            const fields = {
+              'Inquiry Type': 'Private Viewing Request',
+              'Selected Residence': document.getElementById('modalViewingResidence').value,
+              'Client Name': document.getElementById('modalViewingName').value.trim(),
+              'Client Email': document.getElementById('modalViewingEmail').value.trim(),
+              'Preferred Date': document.getElementById('modalViewingDate').value
+            };
+
+            const result = await dispatchFormToEmail({
+              subject: `Private Viewing Request: ${p.title}`,
+              fields,
+              submitBtn,
+              defaultBtnText: 'Request Viewing Dossier'
+            });
+
+            successBox.classList.remove('hidden');
+            if (result.method === 'mailto') {
+              successBox.innerHTML = `Your email client has been opened to send this viewing request to <strong>${FORM_EMAIL_CONFIG.recipientEmail}</strong>. <a href="${result.mailtoUrl}" class="underline text-champagneDark font-medium">Click here</a> if it did not open automatically.`;
+            }
+            showToast(`Viewing request sent for ${p.title}`);
+          });
+        }
+
+        propertyModal.classList.remove('hidden');
+        propertyModal.classList.add('flex');
+        document.body.classList.add('overflow-hidden');
+      }
+
+      function closePropertyModal() {
+        propertyModal.classList.add('hidden');
+        propertyModal.classList.remove('flex');
+        document.body.classList.remove('overflow-hidden');
+      }
+
+      // ---------- 8. EVENT LISTENERS ----------
+      // Delegated clicks inside listings grid (View Dossier & Save Favorite)
+      listingsGrid.addEventListener('click', (e) => {
+        const saveBtn = e.target.closest('[data-toggle-save]');
+        if (saveBtn) {
+          const id = saveBtn.dataset.toggleSave;
+          if (savedIds.has(id)) {
+            savedIds.delete(id);
+            showToast('Removed from saved residences');
+          } else {
+            savedIds.add(id);
+            showToast('Saved to your private shortlist');
+          }
+          updateSavedBadge();
+          renderListings();
+          return;
+        }
+
+        const openTrigger = e.target.closest('[data-open-modal]');
+        if (openTrigger) {
+          openPropertyModal(openTrigger.dataset.openModal);
+        }
+      });
+
+      // Filter dropdowns & search input
+      [filterCountry, filterType, filterBeds].forEach((el) => {
+        if (el) {
+          el.addEventListener('change', () => {
+            showSavedOnly = false;
+            updateSavedBadge();
+            renderListings();
+          });
+        }
+      });
+
+      if (filterKeyword) {
+        filterKeyword.addEventListener('input', () => {
+          showSavedOnly = false;
+          updateSavedBadge();
+          renderListings();
+        });
+      }
+
+      if (heroSearchBtn) {
+        heroSearchBtn.addEventListener('click', () => {
+          showSavedOnly = false;
+          updateSavedBadge();
+          renderListings();
+          document.getElementById('properties').scrollIntoView({ behavior: 'smooth' });
+        });
+      }
+
+      // Quick country pills
+      document.querySelectorAll('.quick-country-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          showSavedOnly = false;
+          if (filterCountry) filterCountry.value = btn.dataset.quickCountry;
+          updateSavedBadge();
+          renderListings();
+        });
+      });
+
+      // Global Regions cards
+      document.querySelectorAll('.region-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          const country = card.dataset.regionCard;
+          showSavedOnly = false;
+          if (filterCountry) filterCountry.value = country;
+          updateSavedBadge();
+          renderListings();
+          document.getElementById('properties').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      // Saved favorites toggle
+      if (savedFilterBtn) {
+        savedFilterBtn.addEventListener('click', () => {
+          if (savedIds.size === 0 && !showSavedOnly) {
+            showToast('Tap the heart icon on any residence to save it');
+            return;
+          }
+          showSavedOnly = !showSavedOnly;
+          updateSavedBadge();
+          renderListings();
+          document.getElementById('properties').scrollIntoView({ behavior: 'smooth' });
+        });
+      }
+
+      // Reset buttons
+      if (resetFiltersBtn) resetFiltersBtn.addEventListener('click', resetAllFilters);
+      if (emptyResetBtn) emptyResetBtn.addEventListener('click', resetAllFilters);
+
+      // Modal close interactions
+      if (closeModalBtn) closeModalBtn.addEventListener('click', closePropertyModal);
+      if (propertyModal) {
+        propertyModal.addEventListener('click', (e) => {
+          if (e.target === propertyModal) closePropertyModal();
+        });
+      }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !propertyModal.classList.contains('hidden')) {
+          closePropertyModal();
+        }
+      });
+      // Founder Portrait Live Upload / Replace Preview (persisted in localStorage)
+      const SAVED_PORTRAIT_KEY = 'dhp_ceo_portrait_v1';
+      if (directorPortrait) {
+        try {
+          const cachedPortrait = localStorage.getItem(SAVED_PORTRAIT_KEY);
+          if (cachedPortrait) {
+            directorPortrait.src = cachedPortrait;
+          }
+        } catch (err) {
+          // Ignore storage restrictions in sandboxed environments
+        }
+      }
+
+      if (portraitUpload && directorPortrait) {
+        portraitUpload.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            directorPortrait.src = ev.target.result;
+            try {
+              localStorage.setItem(SAVED_PORTRAIT_KEY, ev.target.result);
+            } catch (err) {
+              // Ignore quota/storage errors
+            }
+            showToast('Founder & CEO portrait updated');
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      // Contact Form Submission (channeled to email)
+      const contactForm = document.getElementById('contactForm');
+      if (contactForm) {
+        contactForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const submitBtn = document.getElementById('contactSubmitBtn');
+          const successBox = document.getElementById('contactSuccess');
+          const successTitle = document.getElementById('contactSuccessTitle');
+          const successDetail = document.getElementById('contactSuccessDetail');
+
+          const fields = {
+            'Client Name': document.getElementById('contactName').value.trim(),
+            'Client Email': document.getElementById('contactEmail').value.trim(),
+            'Preferred Region': document.getElementById('contactRegion').value,
+            'Interest Type': document.getElementById('contactInterest').value,
+            'Message': document.getElementById('contactMessage').value.trim()
+          };
+
+          const result = await dispatchFormToEmail({
+            subject: `Double Homes Private Inquiry — ${fields['Interest Type']} (${fields['Preferred Region']})`,
+            fields,
+            submitBtn,
+            defaultBtnText: 'Submit Private Inquiry'
+          });
+
+          successBox.classList.remove('hidden');
+          if (result.method === 'ajax') {
+            successTitle.textContent = 'Thank you. Your private inquiry has been dispatched.';
+            successDetail.textContent = `Sent directly to ${FORM_EMAIL_CONFIG.recipientEmail}. Our senior team will respond within 4 business hours.`;
+            e.target.reset();
+          } else {
+            successTitle.textContent = 'Ready to send via your email app.';
+            successDetail.innerHTML = `Your email client has been opened with your inquiry addressed to <strong>${FORM_EMAIL_CONFIG.recipientEmail}</strong>. <a href="${result.mailtoUrl}" class="underline text-champagneDark font-medium">Open email draft</a>.`;
+          }
+          showToast('Private consultation inquiry processed');
+        });
+      }
+
+      // Newsletter Subscription (channeled to email)
+      const newsletterForm = document.getElementById('newsletterForm');
+      if (newsletterForm) {
+        newsletterForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const emailInput = document.getElementById('newsletterEmail');
+          const feedback = document.getElementById('newsletterFeedback');
+          const submitBtn = e.target.querySelector('button[type="submit"]');
+
+          await dispatchFormToEmail({
+            subject: 'Double Homes Private Market Dispatch — New Subscriber',
+            fields: {
+              'Subscriber Email': emailInput.value.trim(),
+              'Source': 'Website Footer Dispatch'
+            },
+            submitBtn,
+            defaultBtnText: 'Subscribe'
+          });
+
+          feedback.classList.remove('hidden');
+          emailInput.value = '';
+          showToast('Subscribed to Private Market Dispatch');
+        });
+      }
+
+      // Sync direct desk email link with configured recipient
+      const directDeskEmailLink = document.getElementById('directDeskEmailLink');
+      if (directDeskEmailLink) {
+        directDeskEmailLink.href = `mailto:${FORM_EMAIL_CONFIG.recipientEmail}`;
+        directDeskEmailLink.textContent = FORM_EMAIL_CONFIG.recipientEmail;
+      }
+
+      // Initial Render
+      const yearEl = document.getElementById('currentYear');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+      updateSavedBadge();
+      renderListings();
+    })();
+  </script>
+</body>
+</html>
